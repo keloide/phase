@@ -1338,8 +1338,7 @@
     "actions": {
       "returnToMenu": "Voltar ao Menu",
       "returnToMenuLower": "Voltar ao menu",
-      "concedeGame": "Conceder jogo",
-      "ok": "OK"
+      "concedeGame": "Conceder jogo"
     },
     "toasts": {
       "playerDisconnected": "{{name}} desconectou",
@@ -1360,9 +1359,6 @@
     "opponentDisconnected": {
       "title": "Oponente Desconectado",
       "body": "Aguardando o oponente reconectar..."
-    },
-    "resumeReset": {
-      "message": "{{reason}} Um novo jogo foi iniciado."
     },
     "playDraw": {
       "title": "Jogo {{gameNumber}}: Escolha Jogar ou Comprar",
@@ -1593,8 +1589,10 @@
       "localSaveFailed": "Não foi possível salvar a partida atual."
     },
     "resumeReset": {
-      "appUpdated": "O aplicativo foi atualizado e seu jogo salvo é incompatível com a nova versão.",
-      "restoreFailed": "Não foi possível restaurar o jogo salvo: {{error}}"
+      "restoreFailed": "Não foi possível restaurar o jogo salvo: {{error}}",
+      "saveUnreadable": "Não foi possível ler o jogo salvo.",
+      "restoreUnavailable": "Não foi possível restaurar o jogo salvo.",
+      "cardDataUnavailable": "Não foi possível carregar os dados das cartas necessários para restaurar este jogo."
     },
     "notification": {
       "title": "Oponente entrou",
@@ -2579,7 +2577,7 @@
     "title": "Escolher oponente",
     "subtitle": "Escolha qual oponente faz a escolha.",
     "orderTitle": "Escolher próximo jogador",
-    "orderSubtitle": "Escolha de quem será a próxima seleção.",
+    "orderSubtitle": "Escolha o próximo jogador.",
     "substituteTitle": "Escolher jogador",
     "substituteSubtitle": "Escolha quem faz esta escolha."
   },
@@ -2903,6 +2901,9 @@
     "keep": "Não descartar um terreno"
   },
   "choicePrompt": {
+    "castQuestion": "Conjurar {{card}} sem pagar seu custo de mana?",
+    "cast": "Conjurar {{card}}",
+    "leaveExiled": "Deixar {{card}} no exílio",
     "move": {
       "hand": "Devolver {{card}} para sua mão",
       "handQuestion": "Devolver {{card}} para sua mão?",
@@ -3259,6 +3260,7 @@
     "decline": "Passar"
   },
   "voteChoice": {
+    "doneVoting": "Concluir votação",
     "subjectName": "Jogador {{number}}",
     "titleLabel": "Rotular Jogador",
     "titleVote": "Votar",

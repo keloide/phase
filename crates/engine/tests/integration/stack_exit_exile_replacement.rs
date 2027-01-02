@@ -873,7 +873,7 @@ fn paid_buyback_payment_origin_and_kess_destination_choices() {
         legacy.seek(1).expect("the unaffected prefix replays");
         let error = legacy
             .seek(2)
-            .expect_err("format 24 must not replay a format-25 Kess/Buyback choice");
+            .expect_err("format 25 must not replay a format-26 Kess/Buyback choice");
         assert!(
             matches!(
                 &error,
@@ -2197,7 +2197,7 @@ fn older_recordings_replay_when_the_stack_exit_result_is_unchanged() {
 /// CR 702.27a + 614.1a + 616.1: under Kess, paid Buyback now offers a Hand
 /// replacement alongside Kess's graveyard-exile replacement, so a format-23
 /// Resolve All boundary that relied on the old automatic exile is refused at
-/// that boundary with the version-25 refusal.
+/// that boundary with the version-26 refusal.
 #[test]
 fn format_23_kess_paid_buyback_choice_is_refused_at_resolve_all_boundary() {
     let mut scenario = board();
@@ -2281,7 +2281,7 @@ fn format_23_kess_paid_buyback_choice_is_refused_at_resolve_all_boundary() {
 /// released engine auto-exiled the spell through Kess's stack-exit replacement;
 /// the corrected engine installs paid Buyback's Hand replacement alongside it
 /// and asks for a CR 616.1 choice. The older recording is refused at the
-/// resolving action with the version-25 refusal.
+/// resolving action with the version-26 refusal.
 #[test]
 fn released_v154_format_23_kess_paid_buyback_is_refused() {
     let db = Arc::new(CardDatabase::from_integration_fixture().expect("integration card database"));
@@ -2639,7 +2639,7 @@ fn format_23_auto_pass_cast_and_resolve_pause_is_refused_at_the_cast() {
     let mut current = ReplayPlayer::from_test_checkpoint(current_log, recording.initial.clone());
     let current_after = current
         .seek(refused_at + 1)
-        .expect("format 25 replays to the new replacement choice");
+        .expect("format 26 replays to the new replacement choice");
     assert!(matches!(
         current_after.waiting_for,
         WaitingFor::ReplacementChoice { .. }
@@ -2723,7 +2723,7 @@ fn format_23_rod_marked_rebound_choice_is_refused_where_the_spell_is_resolved() 
     let mut current = ReplayPlayer::from_test_checkpoint(current_log, recording.initial.clone());
     let current_after = current
         .seek(refused_at + 1)
-        .expect("format 25 replays to the Rebound/Rod choice");
+        .expect("format 26 replays to the Rebound/Rod choice");
     assert!(matches!(
         current_after.waiting_for,
         WaitingFor::ReplacementChoice { .. }
@@ -2787,7 +2787,7 @@ fn assert_format_23_pending_stack_exit_refused(recording: ExitRecording) {
     let mut current = ReplayPlayer::from_test_checkpoint(current_log, recording.initial.clone());
     let current_after = current
         .seek(refused_at + 1)
-        .expect("format 25 replays to the new replacement choice");
+        .expect("format 26 replays to the new replacement choice");
     assert!(matches!(
         current_after.waiting_for,
         WaitingFor::ReplacementChoice { .. }
@@ -2946,7 +2946,7 @@ fn enable_auto_pass(runner: &mut GameRunner) {
 
 /// CR 702.27a + 614.1a: Kess + Anhelo with casualty paid and Buyback declined
 /// still exiles Whispers (format 23 and current), even when the cast finalizes
-/// and resolves in one auto-pass action. The format-25 fence must not refuse.
+/// and resolves in one auto-pass action. The format-26 fence must not refuse.
 #[test]
 fn format_23_auto_pass_kess_casualty_declined_replays_exile() {
     let mut scenario = board();
@@ -2996,7 +2996,7 @@ fn format_23_auto_pass_kess_casualty_declined_replays_exile() {
 /// CR 702.27a + 614.1a + 607.2b: a casualty-paid, Buyback-declined Whispers
 /// with Rod of Absorption above it resolves under auto-pass in one action:
 /// Rod's marker is installed during that action and exiles the spell, as the
-/// old engine did. The format-25 fence must not refuse it.
+/// old engine did. The format-26 fence must not refuse it.
 #[test]
 fn format_23_auto_pass_marker_installed_during_action_replays_exile() {
     let mut scenario = board();
@@ -4047,7 +4047,7 @@ fn cast_and_resolve_commandeer(
 /// P1), then steals P0's first Decorum Dissertation with Commandeer. Because
 /// the released runtime checked the spell's live controller (P1, already
 /// primed), it put the stolen spell into P0's graveyard whereas the current
-/// engine executes Paradigm's explicit exile. Pre-version-25 replays must refuse
+/// engine executes Paradigm's explicit exile. Pre-version-26 replays must refuse
 /// this changed resolution.
 #[test]
 fn format_23_commandeered_paradigm_for_already_primed_thief_is_refused() {
@@ -4127,7 +4127,7 @@ fn format_23_commandeered_paradigm_for_already_primed_thief_is_refused() {
 /// Dissertation (priming P0), casts a second Decorum Dissertation, and unprimed
 /// P1 steals it with Commandeer. Because the released runtime checked the live
 /// controller (P1, unprimed), it already exiled the spell and primed P1; a
-/// pre-version-25 replay must accept this unchanged Exile resolution.
+/// pre-version-26 replay must accept this unchanged Exile resolution.
 #[test]
 fn format_23_commandeered_paradigm_for_unprimed_thief_replays_exile() {
     let mut scenario = board();

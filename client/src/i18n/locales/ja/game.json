@@ -1377,8 +1377,7 @@
     "actions": {
       "returnToMenu": "メニューに戻る",
       "returnToMenuLower": "メニューに戻る",
-      "concedeGame": "投了",
-      "ok": "OK"
+      "concedeGame": "投了"
     },
     "toasts": {
       "playerDisconnected": "{{name}}が切断しました",
@@ -1399,9 +1398,6 @@
     "opponentDisconnected": {
       "title": "対戦相手が切断しました",
       "body": "対戦相手の再接続を待っています…"
-    },
-    "resumeReset": {
-      "message": "{{reason}} 新しいゲームを開始しました。"
     },
     "playDraw": {
       "title": "ゲーム{{gameNumber}}：先攻・後攻を選択",
@@ -1637,8 +1633,10 @@
       "localSaveFailed": "現在のゲームを保存できませんでした。"
     },
     "resumeReset": {
-      "appUpdated": "アプリが更新され、保存したゲームは新しいバージョンと互換性がありません。",
-      "restoreFailed": "保存したゲームを復元できませんでした：{{error}}"
+      "restoreFailed": "保存したゲームを復元できませんでした：{{error}}",
+      "saveUnreadable": "保存済みゲームを読み込めませんでした。",
+      "restoreUnavailable": "保存済みゲームを復元できませんでした。",
+      "cardDataUnavailable": "このゲームの復元に必要なカードデータを読み込めませんでした。"
     },
     "notification": {
       "title": "対戦相手が参加しました",
@@ -2623,7 +2621,7 @@
     "title": "対戦相手を選択",
     "subtitle": "選択を行う対戦相手を選択",
     "orderTitle": "次のプレイヤーを選択",
-    "orderSubtitle": "次に誰の選択を処理するか選んでください。",
+    "orderSubtitle": "次のプレイヤーを選んでください。",
     "substituteTitle": "プレイヤーを選択",
     "substituteSubtitle": "この選択を行うプレイヤーを選択"
   },
@@ -2947,6 +2945,9 @@
     "keep": "土地を捨てない"
   },
   "choicePrompt": {
+    "castQuestion": "{{card}}をマナ・コストを支払うことなく唱えますか？",
+    "cast": "{{card}}を唱える",
+    "leaveExiled": "{{card}}を追放領域に残す",
     "move": {
       "hand": "{{card}}をあなたの手札に戻す",
       "handQuestion": "{{card}}をあなたの手札に戻しますか？",
@@ -3285,6 +3286,7 @@
     "decline": "パスする"
   },
   "voteChoice": {
+    "doneVoting": "投票を終える",
     "subjectName": "プレイヤー{{number}}",
     "titleLabel": "プレイヤーにラベルを付ける",
     "titleVote": "投票",

@@ -1377,8 +1377,7 @@
     "actions": {
       "returnToMenu": "Return to Menu",
       "returnToMenuLower": "Return to menu",
-      "concedeGame": "Concede game",
-      "ok": "OK"
+      "concedeGame": "Concede game"
     },
     "toasts": {
       "playerDisconnected": "{{name}} disconnected",
@@ -1399,9 +1398,6 @@
     "opponentDisconnected": {
       "title": "Opponent Disconnected",
       "body": "Waiting for opponent to reconnect..."
-    },
-    "resumeReset": {
-      "message": "{{reason}} A new game was started."
     },
     "playDraw": {
       "title": "Game {{gameNumber}}: Choose Play or Draw",
@@ -1637,8 +1633,10 @@
       "localSaveFailed": "Could not save the current game."
     },
     "resumeReset": {
-      "appUpdated": "The app was updated and your saved game is incompatible with the new version.",
-      "restoreFailed": "Could not restore saved game: {{error}}"
+      "restoreFailed": "Could not restore saved game: {{error}}",
+      "saveUnreadable": "The saved game could not be read.",
+      "restoreUnavailable": "The saved game could not be restored.",
+      "cardDataUnavailable": "The card data needed to restore this game could not be loaded."
     },
     "notification": {
       "title": "Opponent joined",
@@ -2623,7 +2621,7 @@
     "title": "Choose Opponent",
     "subtitle": "Choose which opponent makes the choice.",
     "orderTitle": "Choose Next Player",
-    "orderSubtitle": "Choose whose selection comes next.",
+    "orderSubtitle": "Choose which player goes next.",
     "substituteTitle": "Choose Player",
     "substituteSubtitle": "Choose who makes this choice."
   },
@@ -2947,6 +2945,9 @@
     "keep": "Don't discard a land"
   },
   "choicePrompt": {
+    "castQuestion": "Cast {{card}} without paying its mana cost?",
+    "cast": "Cast {{card}}",
+    "leaveExiled": "Leave {{card}} in exile",
     "move": {
       "hand": "Return {{card}} to your hand",
       "handQuestion": "Return {{card}} to your hand?",
@@ -3303,6 +3304,7 @@
     "decline": "Decline"
   },
   "voteChoice": {
+    "doneVoting": "Done voting",
     "subjectName": "Player {{number}}",
     "titleLabel": "Label Player",
     "titleVote": "Vote",

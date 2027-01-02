@@ -2830,7 +2830,7 @@ fn replacement_order_choice_player(
 
 /// CR 614.17d: only a proven move carries a destination. A prohibition
 /// observed before payment warns the payer without predicting the final move.
-pub(super) enum EntryBranch<T> {
+pub(crate) enum EntryBranch<T> {
     Proven(T),
     /// The dry run reached a battlefield move and admission failed.
     Refused,
@@ -2840,7 +2840,7 @@ pub(super) enum EntryBranch<T> {
 }
 
 /// CR 614.12: facts established for this specific entry proposal, before delivery.
-pub(super) enum EntryPayment {
+pub(crate) enum EntryPayment {
     /// CR 119.4 + CR 118.11: paying life loses that much, but an effect can change
     /// the loss, so the cost and the totals are separate.
     Life {
@@ -2977,7 +2977,7 @@ pub(crate) fn fixed_untapped_entry_life(definitions: &[ReplacementDefinition]) -
 /// CR 614.12a: classify only the unpaid self-entry decision. Compare against
 /// the plain definitions so additional costs, conditions, riders and future
 /// executable fields cannot silently inherit these labels.
-pub(super) fn entry_payment(
+pub(crate) fn entry_payment(
     state: &GameState,
     source: ObjectId,
     player: PlayerId,
